@@ -62,7 +62,7 @@ flowchart LR
 - `E[max SR] = σ_trials · [(1−γ)·Φ⁻¹(1−1/N) + γ·Φ⁻¹(1−1/(N·e))]`, γ = 0.5772
 - `DSR = PSR(SR* = E[max SR])`
 - `MinTRL = 1 + (Φ⁻¹(conf)/(SR − SR*))² · (1 − skew·SR + ((kurt−3)+2)/4·SR²)`, infinite if SR ≤ SR*.
-Cross-check with the Harvey–Liu haircut: t = SR·√T, adjust p for N via BHY (`c(M) = Σ 1/j`, `p_adj(i) = min(p_adj(i+1), (M·c(M)/i)·p(i))`), back out the haircut Sharpe ([Harvey & Liu](https://www.cmegroup.com/content/dam/cmegroup/education/files/backtesting.pdf)). Effective N: cluster the registry's daily-return columns (hierarchical, correlation distance, cut ≈ 0.5) so near-duplicate LLM proposals do not inflate N; the cut height is uncalibrated ([Wikipedia DSR summary, C](https://en.wikipedia.org/wiki/Deflated_Sharpe_ratio)).
+Cross-check with the Harvey–Liu haircut: t = SR·√T, adjust p for N via BHY (`c(M) = Σ 1/j`, `p_adj(i) = min(p_adj(i+1), (M·c(M)/i)·p(i))`), back out the haircut Sharpe ([Harvey & Liu](https://www.cmegroup.com/content/dam/cmegroup/education/files/backtesting.pdf)). Effective N: cluster the registry's daily-return columns (hierarchical, correlation distance, cut ≈ 0.5) so near-duplicate LLM proposals do not inflate N; the cut height is uncalibrated ([Wikipedia DSR summary, C](https://web.archive.org/web/20260705043139/https://en.wikipedia.org/wiki/Deflated_Sharpe_ratio)).
 
 **Worked numbers for this project** (daily equity, 365 days/yr, σ_trials = 0.03/day): E[max SR] ≈ **1.66 annualised at N = 300** and **≈ 1.86 at N = 1,000**. A true annualised Sharpe of 1.0 needs MinTRL ≈ **992 days (2.7 y)** against SR* = 0 at 95%, and an infinite record against SR* = E[max SR]; a Sharpe of 2.0 against N = 300 needs ≈ 23 years. Harvey–Liu's example (SR 1.0, 120 months, N = 100, ρ = 0.4) haircuts 52% (BHY) to 75% (Bonferroni). Their t > 3 hurdle on 3 years of daily data corresponds to an annualised Sharpe of ≳ 1.73 *before* multiplicity correction ([Harvey, Liu & Zhu](https://www.nber.org/papers/w20592)).
 
@@ -86,7 +86,7 @@ Cross-check with the Harvey–Liu haircut: t = SR·√T, adjust p for N via BHY 
 
 **Threshold.** Reject if **PBO > 0.05** (paper convention). Report "insufficient trials" rather than a pass when N < ~30 (the paper requires N ≫ 10). Run nightly over the entire registry, not the top-k, because hiding trials understates PBO.
 
-**Effort.** 8–12 h (matrix builder 4–6 h; ~40-line NumPy CSCV core 2 h; tests 2–4 h). **Compute.** Seconds to ~1 minute for N = 300, T ≈ 1,100 (vectorised). **Library.** NumPy/SciPy (BSD); R `pbo` (CRAN) exists as a reference ([pbo README](https://est.colpos.mx/web/packages/pbo/readme/README.html)).
+**Effort.** 8–12 h (matrix builder 4–6 h; ~40-line NumPy CSCV core 2 h; tests 2–4 h). **Compute.** Seconds to ~1 minute for N = 300, T ≈ 1,100 (vectorised). **Library.** NumPy/SciPy (BSD); R `pbo` (CRAN) exists as a reference ([pbo README](https://cran.r-project.org/web/packages/pbo/readme/README.html)).
 
 **Why at this scale.** PBO is cheap once the registry exists and directly measures the loop's own selection bias — and the one audit that ran it on LLM proposals found classic factors at PBO 0.83 ([Gençay](https://arxiv.org/pdf/2608.27734)).
 
