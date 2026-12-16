@@ -19,6 +19,8 @@ releases contains a strategy that passes the project's own Gate 1.
   block of about 11.6 days under pandas 3. It now draws per candle, and round 1 was re-scored
   read-only: no null or Gate 1 verdict changed
   ([erratum](docs/research/05-first-candidates.md#erratum-2026-11-01)).
+- Docs: seven dead citations in the October 2026 evidence review now point at archived copies
+  (thanks @flaviomartil, #24).
 
 ### Results recorded
 
