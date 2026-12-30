@@ -190,8 +190,8 @@ containment, not merely a quality question resolved by backtesting.
 ## Supply chain
 
 - Dependencies pinned with a lockfile (Freqtrade, Conductor's Python
-  deps); automated update alerts (Dependabot or equivalent — TBD Phase
-  2); diffs reviewed before accepting an upgrade, especially for anything
+  deps); automated update PRs from Dependabot (`.github/dependabot.yml`:
+  GitHub Actions and both services' uv lockfiles, weekly); diffs reviewed before accepting an upgrade, especially for anything
   with exchange or network access (risk register S5).
 - Docker base images pinned to specific tags/digests, not `latest`.
 
@@ -248,10 +248,8 @@ for this host (`provision-vps.md` step 25 checks).
 - ~~Pre-commit secret-scanning tool~~ — resolved: gitleaks.
 - ~~Disk-encryption verification~~ — resolved for the Mac (FileVault On).
   The VPS has no at-rest encryption by decision, see ADR-0011.
-- Dependency-update automation tool — re-tagged TBD (Phase 3): there is
-  no GitHub remote and no dependency manifest file in this repo yet
-  (confirmed 2026-09-09) — nothing exists to point Dependabot/Renovate at.
-  The only "dependency" at repo scope today is the pinned Freqtrade Docker
-  image tag, already governed by the deliberate-bump policy in
-  `infra/docker-compose.yml`'s own comment. Revisit once Phase 3
-  introduces real Python package dependencies for Conductor.
+- ~~Dependency-update automation tool~~ — resolved: Dependabot, configured
+  in `.github/dependabot.yml` for GitHub Actions and the Conductor and
+  research uv lockfiles (#22). The pinned Freqtrade Docker image tag stays
+  under the deliberate-bump policy in `infra/docker-compose.yml`'s own
+  comment.
