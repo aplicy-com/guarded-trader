@@ -12,6 +12,8 @@ releases contains a strategy that passes the project's own Gate 1.
 ### Added
 
 - CI: a weekly and per-change Markdown link check over the docs (thanks @coughlmao, #12).
+- CI: Dependabot opens weekly update PRs for GitHub Actions and both services' uv lockfiles
+  (thanks @tylrcc, #22).
 
 ### Fixed
 
