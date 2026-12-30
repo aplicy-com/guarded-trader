@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # Check relative links and heading anchors on every PR.
       # Offline mode prevents external websites from blocking PRs.
